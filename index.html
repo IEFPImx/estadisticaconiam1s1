@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía interactiva · Módulo 1 · Unidad 1 — Diplomado 021-26 IEFPI</title>
+<meta name="description" content="Guía interactiva docente del Módulo 1, Unidad 1 del Diplomado 021-26 en Estadística y Análisis de Datos con Inteligencia Artificial. Instituto en Educación y Formación Profesional Integral (IEFPI)." />
+<meta name="author" content="Instituto en Educación y Formación Profesional Integral (IEFPI)" />
+<meta property="og:title" content="Herramientas de IA para el análisis de datos · IEFPI" />
+<meta property="og:description" content="Módulo 1, Unidad 1 del Diplomado 021-26 IEFPI. Stack de IA, anatomía del prompt y configuración de modelos." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --iefpi-azul: #0F2A55;
+    --iefpi-azul-claro: #1F4E79;
+    --iefpi-acento: #C8923D;
+    --iefpi-acento-suave: #E8D5A8;
+    --bg-cream: #FBF7F0;
+    --bg-paper: #F4EEE2;
+    --bg-card: #FFFFFF;
+    --ink: #1A1B1E;
+    --ink-soft: #4A4D55;
+    --ink-muted: #82858E;
+    --line: #D8D2C2;
+    --line-soft: #EBE5D6;
+    --focal: #C03A2B;
+    --good: #2E6B3A;
+
+    /* Acentos por herramienta */
+    --claude-color: #C76A3D;
+    --claude-soft: #F5E2D3;
+    --julius-color: #5E3FBE;
+    --julius-soft: #E9E2F7;
+    --chatgpt-color: #10A37F;
+    --chatgpt-soft: #D8F0E7;
+    --perplexity-color: #1A7468;
+    --perplexity-soft: #D5E9E6;
+    --baserow-color: #2C5FA8;
+    --baserow-soft: #DCE7F4;
+    --gemini-color: #1E5BC4;
+    --gemini-soft: #DAE6F7;
+
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Inter Tight', -apple-system, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg-cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(15,42,85,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(200,146,61,0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+  *:focus-visible { outline: 2px solid var(--iefpi-acento); outline-offset: 3px; }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--iefpi-azul);
+    color: #fff;
+    padding: 12px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--iefpi-acento);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 14px; }
+  .topbar-logo {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--iefpi-acento);
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .topbar-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .topbar-text { font-size: 13px; line-height: 1.3; }
+  .topbar-text strong { display: block; font-weight: 600; letter-spacing: 0.3px; }
+  .topbar-text span { font-size: 11px; opacity: 0.75; }
+  .topbar-link {
+    color: var(--iefpi-acento-suave);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border: 1px solid var(--iefpi-acento);
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+  .topbar-link:hover { background: var(--iefpi-acento); color: var(--iefpi-azul); }
+
+  /* ============ HERO ============ */
+  .hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 64px 32px 32px;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--iefpi-acento);
+    font-weight: 500;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 36px; height: 1px;
+    background: var(--iefpi-acento);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--iefpi-azul);
+    margin-bottom: 24px;
+    max-width: 980px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144;
+    color: var(--focal);
+  }
+  .hero-lead {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 800px;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .hero-meta strong { color: var(--ink); font-weight: 500; }
+
+  /* ============ FRAME / SECTIONS ============ */
+  .frame { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .section-spacer { margin-top: 88px; scroll-margin-top: 90px; }
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--iefpi-acento);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    line-height: 1.2;
+    margin: 40px 0 14px;
+  }
+  .section-lead {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 880px;
+    margin-bottom: 32px;
+  }
+
+  /* ============ TEACHER INTRO ============ */
+  .teacher-intro {
+    margin-top: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .teacher-intro::before {
+    content: '"';
+    position: absolute;
+    top: -40px; left: 24px;
+    font-family: var(--serif);
+    font-size: 220px;
+    color: var(--iefpi-acento-suave);
+    line-height: 1;
+    font-weight: 600;
+    opacity: 0.45;
+  }
+  .teacher-intro-content { position: relative; z-index: 1; }
+  .teacher-intro p {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .teacher-intro p:last-child { margin-bottom: 0; }
+  .teacher-intro p strong {
+    color: var(--iefpi-azul);
+    font-weight: 600;
+    background: linear-gradient(180deg, transparent 60%, var(--iefpi-acento-suave) 60%);
+    padding: 0 2px;
+  }
+
+  /* ============ PROSE ============ */
+  .prose { max-width: 880px; }
+  .prose p { font-size: 16px; color: var(--ink-soft); margin-bottom: 16px; line-height: 1.7; }
+  .prose p strong { color: var(--ink); font-weight: 600; }
+  .prose ul, .prose ol { padding-left: 24px; margin-bottom: 16px; color: var(--ink-soft); }
+  .prose li { margin-bottom: 8px; line-height: 1.65; }
+  .prose li strong { color: var(--ink); font-weight: 600; }
+
+  /* ============ TEACHER SAYS ============ */
+  .teacher-says {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 20px;
+    margin: 32px 0;
+    padding: 20px;
+    background: var(--bg-paper);
+    border-left: 3px solid var(--iefpi-acento);
+    border-radius: 0 6px 6px 0;
+  }
+  .teacher-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--iefpi-azul);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    flex-shrink: 0;
+    border: 3px solid var(--iefpi-acento);
+  }
+  .teacher-says-content .ts-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .teacher-says-content p {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0;
+  }
+  .teacher-says-content p strong { color: var(--iefpi-azul); font-weight: 600; }
+
+  /* ============ THREE FEATURES (rasgos) ============ */
+  .feats-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 880px) { .feats-grid { grid-template-columns: 1fr; } }
+  .feat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(15,42,85,0.08); }
+  .feat-head {
+    padding: 18px 22px;
+    background: var(--iefpi-azul);
+    color: #fff;
+    border-bottom: 3px solid var(--iefpi-acento);
+  }
+  .feat-head .fh-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .feat-head h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .feat-body { padding: 20px 22px; }
+  .feat-body p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+  .feat-body p strong { color: var(--ink); font-weight: 600; }
+
+  /* ============ PROFILE CARDS (ejemplos) ============ */
+  .profiles-grid { margin-top: 28px; display: grid; gap: 16px; }
+  .profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+  }
+  @media (max-width: 720px) { .profile-card { grid-template-columns: 1fr; } }
+  .profile-tag {
+    padding: 24px 22px;
+    background: var(--iefpi-azul);
+    color: #fff;
+    border-right: 3px solid var(--iefpi-acento);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  @media (max-width: 720px) {
+    .profile-tag { border-right: none; border-bottom: 3px solid var(--iefpi-acento); padding: 18px 22px; }
+  }
+  .profile-tag .pt-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    margin-bottom: 6px;
+  }
+  .profile-tag h4 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .profile-body { padding: 22px 26px; }
+  .profile-body p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 10px; }
+  .profile-body p:last-child { margin-bottom: 0; }
+  .profile-body p strong { color: var(--ink); font-weight: 600; }
+  .profile-body .pb-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--iefpi-acento);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* ============ TOOL CARDS (stack del diplomado) ============ */
+  .stack-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 980px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .stack-grid { grid-template-columns: 1fr; } }
+  .tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,42,85,0.10); }
+  .tool-card.principal { box-shadow: 0 0 0 2px var(--iefpi-acento), 0 6px 20px rgba(15,42,85,0.10); }
+  .tool-head { padding: 18px 22px; color: #fff; border-bottom: 3px solid var(--iefpi-acento); position: relative; }
+  .tool-card[data-tool="claude"] .tool-head { background: var(--claude-color); }
+  .tool-card[data-tool="julius"] .tool-head { background: var(--julius-color); }
+  .tool-card[data-tool="chatgpt"] .tool-head { background: var(--chatgpt-color); }
+  .tool-card[data-tool="perplexity"] .tool-head { background: var(--perplexity-color); }
+  .tool-card[data-tool="baserow"] .tool-head { background: var(--baserow-color); }
+  .tool-card[data-tool="gemini"] .tool-head { background: var(--gemini-color); }
+  .tool-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento-suave);
+    margin-bottom: 4px;
+  }
+  .tool-head h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .tool-badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    background: var(--iefpi-acento);
+    color: var(--iefpi-azul);
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .tool-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; }
+  .tool-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .tool-card[data-tool="claude"] .tool-tag { background: var(--claude-soft); color: var(--claude-color); }
+  .tool-card[data-tool="julius"] .tool-tag { background: var(--julius-soft); color: var(--julius-color); }
+  .tool-card[data-tool="chatgpt"] .tool-tag { background: var(--chatgpt-soft); color: var(--chatgpt-color); }
+  .tool-card[data-tool="perplexity"] .tool-tag { background: var(--perplexity-soft); color: var(--perplexity-color); }
+  .tool-card[data-tool="baserow"] .tool-tag { background: var(--baserow-soft); color: var(--baserow-color); }
+  .tool-card[data-tool="gemini"] .tool-tag { background: var(--gemini-soft); color: var(--gemini-color); }
+  .tool-body p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 12px; }
+  .tool-body p strong { color: var(--ink); font-weight: 600; }
+  .tool-use {
+    background: var(--bg-paper);
+    padding: 12px 14px;
+    border-radius: 4px;
+    border-left: 3px solid var(--iefpi-acento);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-top: auto;
+    margin-bottom: 14px;
+  }
+  .tool-use strong {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    color: var(--iefpi-acento);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .tool-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 9px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1.5px solid;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+  }
+  .tool-card[data-tool="claude"] .tool-link { border-color: var(--claude-color); color: var(--claude-color); }
+  .tool-card[data-tool="claude"] .tool-link:hover { background: var(--claude-color); color: #fff; }
+  .tool-card[data-tool="julius"] .tool-link { border-color: var(--julius-color); color: var(--julius-color); }
+  .tool-card[data-tool="julius"] .tool-link:hover { background: var(--julius-color); color: #fff; }
+  .tool-card[data-tool="chatgpt"] .tool-link { border-color: var(--chatgpt-color); color: var(--chatgpt-color); }
+  .tool-card[data-tool="chatgpt"] .tool-link:hover { background: var(--chatgpt-color); color: #fff; }
+  .tool-card[data-tool="perplexity"] .tool-link { border-color: var(--perplexity-color); color: var(--perplexity-color); }
+  .tool-card[data-tool="perplexity"] .tool-link:hover { background: var(--perplexity-color); color: #fff; }
+  .tool-card[data-tool="baserow"] .tool-link { border-color: var(--baserow-color); color: var(--baserow-color); }
+  .tool-card[data-tool="baserow"] .tool-link:hover { background: var(--baserow-color); color: #fff; }
+  .tool-card[data-tool="gemini"] .tool-link { border-color: var(--gemini-color); color: var(--gemini-color); }
+  .tool-card[data-tool="gemini"] .tool-link:hover { background: var(--gemini-color); color: #fff; }
+
+  /* ============ COMPARATIVE TABLE ============ */
+  .types-table-wrap {
+    margin-top: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+  .types-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  .types-table th {
+    text-align: left;
+    padding: 14px 18px;
+    background: var(--iefpi-azul);
+    color: var(--iefpi-acento);
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+  .types-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .types-table tr:last-child td { border-bottom: none; }
+  .types-table tr:nth-child(even) td { background: rgba(244,238,226,0.3); }
+  .types-table td.type {
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--iefpi-azul);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .types-table td.type.principal { color: var(--claude-color); }
+
+  /* ============ ANATOMY OF PROMPT (6 componentes) ============ */
+  .anat-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 980px) { .anat-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .anat-grid { grid-template-columns: 1fr; } }
+  .anat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px 22px 20px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .anat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(15,42,85,0.08); }
+  .anat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--iefpi-acento);
+    line-height: 1;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+  .anat-card h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    margin-bottom: 8px;
+  }
+  .anat-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+  .anat-card p em {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  /* ============ PROMPT BUILDER (constructor) ============ */
+  .builder-stage {
+    margin-top: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .builder-header {
+    padding: 18px 24px;
+    background: var(--bg-paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .builder-header .bh-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .builder-header h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    line-height: 1.25;
+  }
+  .builder-body { padding: 24px; }
+  .builder-fields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 720px) { .builder-fields { grid-template-columns: 1fr; } }
+  .bf-field label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--iefpi-azul);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .bf-field label .bf-num {
+    display: inline-block;
+    width: 18px; height: 18px;
+    background: var(--iefpi-azul);
+    color: var(--iefpi-acento);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 18px;
+    font-size: 10px;
+    margin-right: 6px;
+    font-weight: 600;
+  }
+  .bf-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 14px;
+    background: var(--bg-cream);
+    resize: vertical;
+    min-height: 60px;
+    color: var(--ink);
+    transition: border-color 0.2s;
+    line-height: 1.55;
+  }
+  .bf-field textarea:focus {
+    outline: none;
+    border-color: var(--iefpi-azul);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(15,42,85,0.08);
+  }
+  .preview-prompt {
+    background: #0F1A2E;
+    color: #E6EDF3;
+    padding: 22px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 100px;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  .preview-prompt:empty::before {
+    content: '⚠  Complete los campos arriba para construir su prompt profesional...';
+    color: rgba(230,237,243,0.45);
+    font-style: italic;
+  }
+  .preview-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .builder-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn-line {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border: 1.5px solid var(--iefpi-azul);
+    color: var(--iefpi-azul);
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-line:hover { background: var(--iefpi-azul); color: #fff; }
+  .btn-line.copied { background: var(--good); border-color: var(--good); color: #fff; }
+  .btn-line.muted { border-color: var(--line); color: var(--ink-muted); }
+  .btn-line.muted:hover { background: var(--ink-muted); color: #fff; border-color: var(--ink-muted); }
+  .builder-aviso {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--good);
+    margin-left: 4px;
+  }
+
+  /* ============ EXERCISE CARDS ============ */
+  .exercise-card {
+    margin-top: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .exercise-header {
+    padding: 18px 28px;
+    background: var(--bg-paper);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .exercise-header .eh-info { flex: 1; min-width: 220px; }
+  .exercise-header .eh-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .exercise-header h4 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    line-height: 1.25;
+  }
+  .exercise-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .exercise-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 5px 11px;
+    border-radius: 3px;
+    background: var(--iefpi-azul);
+    color: var(--iefpi-acento);
+    font-weight: 500;
+  }
+  .exercise-tag.time { background: var(--iefpi-acento); color: var(--iefpi-azul); }
+  .exercise-body { padding: 24px 28px; }
+  .exercise-body > p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.65; }
+  .exercise-body > p strong { color: var(--ink); font-weight: 600; }
+
+  /* Quiz items */
+  .quiz-item { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dashed var(--line); }
+  .quiz-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .quiz-item p.quiz-q {
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    text-align: left;
+    background: var(--bg-cream);
+    border: 1.5px solid var(--line);
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--ink);
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--iefpi-acento);
+    background: var(--bg-paper);
+  }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt.right { background: rgba(46,107,58,0.12); border-color: var(--good); color: var(--good); font-weight: 500; }
+  .quiz-opt.wrong { background: rgba(192,58,43,0.10); border-color: var(--focal); color: var(--focal); }
+  .quiz-opts-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .quiz-opts-row .quiz-opt { flex: 1; min-width: 200px; }
+  .quiz-fb {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.55;
+    display: none;
+  }
+  .quiz-fb.show { display: block; }
+  .quiz-fb.right { background: rgba(46,107,58,0.12); color: var(--good); border-left: 3px solid var(--good); }
+  .quiz-fb.wrong { background: rgba(192,58,43,0.12); color: var(--focal); border-left: 3px solid var(--focal); }
+
+  /* Matching exercise */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 4px;
+  }
+  @media (max-width: 700px) { .match-grid { grid-template-columns: 1fr; } }
+  .match-col h5 {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .match-item {
+    background: var(--bg-cream);
+    border: 1.5px solid var(--line);
+    padding: 11px 14px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    line-height: 1.55;
+    transition: all 0.15s ease;
+    user-select: none;
+    color: var(--ink);
+  }
+  .match-item:hover:not(.acertado) { border-color: var(--iefpi-acento); }
+  .match-item.seleccionado { border-color: var(--iefpi-azul); background: var(--bg-paper); box-shadow: 0 0 0 3px rgba(15,42,85,0.10); }
+  .match-item.acertado { border-color: var(--good); background: rgba(46,107,58,0.10); cursor: default; color: var(--good); font-weight: 500; }
+  .match-item.fallado { border-color: var(--focal); background: rgba(192,58,43,0.10); }
+  .match-tool { font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: 0.3px; }
+  .match-status {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.5px;
+  }
+  .match-status.right { color: var(--good); }
+  .match-status.wrong { color: var(--focal); }
+
+  /* ============ LEVELS (niveles de profundidad) ============ */
+  .levels-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 880px) { .levels-grid { grid-template-columns: 1fr; } }
+  .level-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .level-stripe { height: 6px; background: var(--good); }
+  .level-card[data-level="2"] .level-stripe { background: var(--iefpi-acento); }
+  .level-card[data-level="3"] .level-stripe { background: var(--focal); }
+  .level-body { padding: 22px 24px; }
+  .level-card .level-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--iefpi-acento);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .level-card h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    margin-bottom: 10px;
+  }
+  .level-time {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background: var(--bg-paper);
+    color: var(--iefpi-azul);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .level-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ============ CALLOUTS ============ */
+  .callout {
+    margin: 28px 0;
+    padding: 22px 26px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border-left: 4px solid;
+  }
+  .callout.concepto { border-left-color: var(--iefpi-azul); background: rgba(15,42,85,0.04); }
+  .callout.alerta { border-left-color: var(--focal); background: rgba(192,58,43,0.06); }
+  .callout.regla { border-left-color: var(--good); background: rgba(46,107,58,0.07); }
+  .callout.dorado { border-left-color: var(--iefpi-acento); background: rgba(200,146,61,0.10); }
+  .callout-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .callout.concepto .callout-eyebrow { color: var(--iefpi-azul); }
+  .callout.alerta .callout-eyebrow { color: var(--focal); }
+  .callout.regla .callout-eyebrow { color: var(--good); }
+  .callout.dorado .callout-eyebrow { color: var(--iefpi-acento); }
+  .callout h4 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .callout.concepto h4 { color: var(--iefpi-azul); }
+  .callout.alerta h4 { color: var(--focal); }
+  .callout.regla h4 { color: var(--good); }
+  .callout.dorado h4 { color: var(--iefpi-azul); }
+  .callout p { font-size: 14.5px; line-height: 1.65; color: var(--ink); margin-bottom: 10px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout p strong { font-weight: 600; }
+  .callout ul, .callout ol { padding-left: 22px; margin-top: 8px; font-size: 14.5px; color: var(--ink); }
+  .callout li { margin-bottom: 6px; line-height: 1.6; }
+  .callout li strong { font-weight: 600; }
+
+  /* ============ INDEX / RUTA ============ */
+  .ruta-grid {
+    margin-top: 24px;
+    display: grid;
+    gap: 10px;
+  }
+  .ruta-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+  }
+  .ruta-item:hover { border-color: var(--iefpi-acento); transform: translateX(4px); }
+  .ruta-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--iefpi-acento);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .ruta-text strong {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .ruta-text span { font-size: 13px; color: var(--ink-soft); }
+  .ruta-time {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .ruta-item { grid-template-columns: 40px 1fr; }
+    .ruta-time { grid-column: 2; text-align: left; margin-top: 4px; }
+  }
+
+  /* ============ PRINCIPIOS ÉTICOS ============ */
+  .principios-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 980px) { .principios-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .principios-grid { grid-template-columns: 1fr; } }
+  .principio-card {
+    background: rgba(200,146,61,0.08);
+    border: 1px solid var(--iefpi-acento-suave);
+    border-left: 4px solid var(--iefpi-acento);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+  .principio-num {
+    width: 32px; height: 32px;
+    background: var(--iefpi-azul);
+    color: var(--iefpi-acento);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .principio-card h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--iefpi-azul);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .principio-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+  .principio-card p strong { color: var(--ink); font-weight: 600; }
+
+  /* ============ CIERRE STAGE ============ */
+  .cierre-stage {
+    margin-top: 32px;
+    background: var(--iefpi-azul);
+    color: #fff;
+    padding: 52px 48px;
+    border-radius: 6px;
+    border-top: 4px solid var(--iefpi-acento);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cierre-stage::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,146,61,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cierre-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--iefpi-acento);
+    margin-bottom: 14px;
+    font-weight: 500;
+    position: relative;
+  }
+  .cierre-stage h3 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: #fff;
+    line-height: 1.2;
+    position: relative;
+  }
+  .cierre-stage p {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--iefpi-acento-suave);
+    max-width: 760px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .cierre-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #fff;
+    max-width: 720px;
+    margin: 26px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(200,146,61,0.3);
+    position: relative;
+  }
+
+  /* ============ GLOSARIO ============ */
+  .glosario-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 980px) { .glosario-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .glosario-grid { grid-template-columns: 1fr; } }
+  .glos-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 16px 18px;
+  }
+  .glos-card h5 {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--iefpi-azul);
+    margin-bottom: 6px;
+  }
+  .glos-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+
+  /* ============ FOOTER ============ */
+  .footer-iefpi {
+    margin-top: 100px;
+    background: var(--iefpi-azul);
+    color: #fff;
+    padding: 60px 32px 40px;
+    border-top: 4px solid var(--iefpi-acento);
+  }
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .footer-inner { grid-template-columns: 1fr; text-align: center; }
+  }
+  .footer-logo {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--iefpi-acento);
+    background: #fff;
+  }
+  .footer-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .footer-text h4 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+  .footer-text p {
+    font-size: 13px;
+    color: var(--iefpi-acento-suave);
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+  .footer-text a {
+    color: var(--iefpi-acento);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px dotted var(--iefpi-acento);
+  }
+  .footer-text a:hover { color: #fff; border-bottom-color: #fff; }
+  .footer-cta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--iefpi-acento-suave);
+    line-height: 1.6;
+  }
+  @media (max-width: 720px) { .footer-cta { text-align: center; } }
+  .footer-cta a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 20px;
+    border: 1.5px solid var(--iefpi-acento);
+    color: var(--iefpi-acento);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .footer-cta a:hover { background: var(--iefpi-acento); color: var(--iefpi-azul); }
+  .copyright-strip {
+    max-width: 1180px;
+    margin: 32px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(232,213,168,0.2);
+    font-size: 11.5px;
+    color: var(--iefpi-acento-suave);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 720px) {
+    .topbar { padding: 10px 16px; }
+    .topbar-text strong { font-size: 12px; }
+    .topbar-text span { display: none; }
+    .hero, .frame { padding-left: 16px; padding-right: 16px; }
+    .hero { padding-top: 36px; }
+    .teacher-intro { padding: 28px 22px; }
+    .teacher-intro::before { font-size: 140px; top: -20px; }
+    .footer-iefpi { padding: 40px 16px 30px; }
+    .cierre-stage { padding: 36px 24px; }
+    .builder-body, .exercise-body { padding: 18px 20px; }
+    .exercise-header { padding: 16px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar" role="banner">
+  <div class="topbar-left">
+    <div class="topbar-logo">
+      <img src="data:image/jpeg;base64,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" alt="Logo IEFPI" />
+    </div>
+    <div class="topbar-text">
+      <strong>IEFPI · Instituto en Educación y Formación Profesional Integral</strong>
+      <span>Diplomado 021-26 · Módulo 1 · Unidad 1 · Semana 1</span>
+    </div>
+  </div>
+  <a class="topbar-link" href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-eyebrow">Módulo 1 · Unidad 1 · Guía interactiva docente</div>
+  <h1>El stack de IA <em>no se memoriza</em>, se orquesta.</h1>
+  <p class="hero-lead">Seis herramientas, una sola brújula: el criterio del profesional. Esta guía acompaña la sesión síncrona de la Semana 1 del Diplomado 021-26 y prepara el primer prompt profesional que enviarás a Claude AI.</p>
+  <div class="hero-meta">
+    <div><strong>Diplomado:</strong> 021-26 · Estadística y Análisis de Datos con IA</div>
+    <div><strong>IA principal:</strong> Claude AI (Anthropic)</div>
+    <div><strong>Duración:</strong> sesión síncrona de 2 horas</div>
+    <div><strong>Generación:</strong> 2026-1</div>
+  </div>
+</section>
+
+<!-- ============ TEACHER INTRO ============ -->
+<section class="frame">
+  <div class="teacher-intro">
+    <div class="teacher-intro-content">
+      <p>Bienvenida y bienvenido a la primera unidad del Diplomado 021-26. La promesa central del diplomado se materializa desde esta sesión: al concluir la unidad y el reto correspondiente, ustedes habrán realizado su primer análisis exploratorio asistido por inteligencia artificial sobre datos reales.</p>
+      <p>La estadística no se enseñará aquí como una colección de pruebas que se memorizan, sino como <strong>un sistema de decisiones</strong> que, apoyado por un stack de IA cuidadosamente orquestado, transforma datos en decisiones informadas.</p>
+      <p>Tres temas progresivos articulan la sesión: el sentido y el impacto de la IA generativa sobre el análisis de datos; las seis herramientas del stack —con énfasis en Claude AI como copiloto principal— y, al final, lo más importante: <strong>saber preguntar</strong>. Porque la diferencia entre una respuesta superficial y un análisis profundo casi nunca está en la herramienta. Está en el prompt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS DE APRENDIZAJE ============ -->
+<section class="frame section-spacer" id="resultados">
+  <div class="section-eyebrow">Antes de empezar</div>
+  <h2 class="section-title">Qué se espera de ustedes al cerrar la sesión</h2>
+
+  <div class="callout concepto">
+    <div class="callout-eyebrow">Resultados de aprendizaje</div>
+    <h4>Seis capacidades concretas, verificables al final del reto de la semana</h4>
+    <ul>
+      <li><strong>Reconocer</strong> el sentido, alcance y límites de la IA generativa aplicada al análisis y la presentación de datos.</li>
+      <li><strong>Identificar</strong> el propósito y los casos de uso característicos de las seis herramientas del stack: Claude AI, Julius AI, ChatGPT, Perplexity AI, Baserow y Gemini.</li>
+      <li><strong>Distinguir</strong> con criterios operativos cuál herramienta es la más apropiada para cada etapa del proceso analítico.</li>
+      <li><strong>Aplicar</strong> la anatomía básica del prompt estadístico —rol, contexto, objetivo, restricciones, formato y verificación.</li>
+      <li><strong>Configurar</strong> los parámetros esenciales: modelo de lenguaje, fuentes consultadas y profundidad de la búsqueda.</li>
+      <li><strong>Evaluar</strong> criterios de uso ético y responsable, en coherencia con los estándares de la ASA y los principios FAIR.</li>
+    </ul>
+  </div>
+
+  <h3 class="section-subtitle">Ruta de la sesión</h3>
+  <div class="ruta-grid">
+    <a class="ruta-item" href="#tema-1">
+      <div class="ruta-num">01</div>
+      <div class="ruta-text">
+        <strong>Breve introducción a la IA aplicada al análisis de datos</strong>
+        <span>¿Qué es la IA y por qué transforma la forma de analizar y presentar datos?</span>
+      </div>
+      <div class="ruta-time">20 min</div>
+    </a>
+    <a class="ruta-item" href="#tema-2">
+      <div class="ruta-num">02</div>
+      <div class="ruta-text">
+        <strong>Herramientas actuales de IA que ayudan al análisis</strong>
+        <span>El stack del diplomado, con énfasis en Claude AI</span>
+      </div>
+      <div class="ruta-time">45 min</div>
+    </a>
+    <a class="ruta-item" href="#tema-3">
+      <div class="ruta-num">03</div>
+      <div class="ruta-text">
+        <strong>Saber preguntar: el prompt y la configuración de la IA</strong>
+        <span>Anatomía del prompt, modelos, fuentes y niveles de profundidad</span>
+      </div>
+      <div class="ruta-time">35 min</div>
+    </a>
+    <a class="ruta-item" href="#etica">
+      <div class="ruta-num">04</div>
+      <div class="ruta-text">
+        <strong>Ética estadística y uso responsable de IA</strong>
+        <span>Los seis principios institucionales del IEFPI</span>
+      </div>
+      <div class="ruta-time">15 min</div>
+    </a>
+    <a class="ruta-item" href="#cierre">
+      <div class="ruta-num">05</div>
+      <div class="ruta-text">
+        <strong>Cierre y reto de la semana</strong>
+        <span>Síntesis y tarea aplicada para entregar antes de la próxima sesión</span>
+      </div>
+      <div class="ruta-time">5 min</div>
+    </a>
+  </div>
+</section>
+<!-- ===========================================
+     TEMA 1 — INTRODUCCIÓN A LA IA
+     =========================================== -->
+<section class="frame section-spacer" id="tema-1">
+  <div class="section-eyebrow">Tema 1 · Punto de partida</div>
+  <h2 class="section-title">Breve introducción a la inteligencia artificial aplicada al análisis de datos</h2>
+  <p class="section-lead">Hasta hace muy poco, entre quien generaba los datos y quien los analizaba había una capa técnica difícil de atravesar sin formación especializada. Esa capa no ha desaparecido, pero hoy puede ser orquestada por un asistente conversacional que comprende lenguaje natural, lee documentos extensos y devuelve resultados con su correspondiente narrativa interpretativa.</p>
+
+  <h3 class="section-subtitle">1.1 ¿Qué es la IA y por qué transforma el análisis de datos?</h3>
+  <div class="prose">
+    <p>La <strong>inteligencia artificial</strong> designa el campo de estudio de sistemas capaces de ejecutar tareas que hasta hace pocas décadas asociábamos exclusivamente con la cognición humana: comprender lenguaje, reconocer patrones, generar contenidos, decidir entre alternativas o adaptar su respuesta al contexto.</p>
+  </div>
+
+  <div class="callout concepto">
+    <div class="callout-eyebrow">Definición operativa para este diplomado</div>
+    <h4>IA generativa, asistente conversacional, copiloto analítico</h4>
+    <p>Por <strong>IA generativa</strong> entenderemos un sistema computacional que, entrenado sobre grandes corpus textuales y de datos, es capaz de producir respuestas, código, visualizaciones o reportes en lenguaje natural a partir de instrucciones escritas (<em>prompts</em>). Cuando ese sistema dialoga con el usuario, lee documentos, ejecuta cálculos o consulta fuentes externas, hablamos de un <strong>asistente conversacional</strong> o <strong>copiloto analítico</strong>.</p>
+    <p>La IA del Diplomado 021-26 no se concibe como sustituto del criterio profesional, sino como un <strong>copiloto supervisado</strong>: acelera, propone y verifica, pero la decisión final y la responsabilidad ética permanecen siempre en manos del profesional.</p>
+  </div>
+
+  <h3 class="section-subtitle">Tres rasgos que explican la transformación</h3>
+  <p class="prose">La transformación de la práctica analítica no se debe a un único atributo de los nuevos modelos, sino a la conjunción de tres rasgos que, considerados por separado, ya existían en herramientas anteriores, pero que en los asistentes actuales <strong>operan de manera integrada</strong>:</p>
+
+  <div class="feats-grid">
+    <div class="feat-card">
+      <div class="feat-head">
+        <div class="fh-num">Rasgo 01</div>
+        <h3>Comprensión del lenguaje natural</h3>
+      </div>
+      <div class="feat-body">
+        <p>Los modelos aceptan instrucciones formuladas en español, sin necesidad de aprender una sintaxis específica de comandos ni un lenguaje de programación. La instrucción <em>«compara dos grupos en una variable numérica, verificando supuestos paramétricos y reportando IC y tamaño de efecto»</em> deja de requerir código para convertirse en una conversación con el asistente.</p>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-head">
+        <div class="fh-num">Rasgo 02</div>
+        <h3>Procesamiento de documentos extensos</h3>
+      </div>
+      <div class="feat-body">
+        <p>Los asistentes contemporáneos pueden recibir como contexto <strong>archivos completos</strong> —artículos, protocolos, manuales, hojas de cálculo— y razonar sobre ellos sin pedir al usuario que los resuma manualmente. Se comparte el material real, no resúmenes genéricos.</p>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-head">
+        <div class="fh-num">Rasgo 03</div>
+        <h3>Resultados ejecutables y reproducibles</h3>
+      </div>
+      <div class="feat-body">
+        <p>La respuesta ya no se limita al texto: incluye <strong>código ejecutable, tablas exportables, gráficos descargables y documentos formateados</strong>. Esa cadena —de la pregunta en lenguaje natural al entregable profesional— reduce los tiempos de reporteo a una fracción de los del flujo tradicional.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-subtitle">Por qué transforma específicamente la presentación de datos</h3>
+  <div class="prose">
+    <p>La presentación es la fase más visible —y, paradójicamente, la peor atendida— en muchos proyectos de análisis. Un análisis técnicamente correcto pero comunicado de forma confusa rara vez se traduce en una decisión informada. La IA generativa interviene de tres maneras complementarias: <strong>traduce hallazgos técnicos a lenguaje accesible</strong> para audiencias no especializadas, <strong>propone visualizaciones</strong> adecuadas al tipo de variable y al objetivo comunicativo, y <strong>sugiere estructuras narrativas</strong> que ordenan los resultados como un argumento coherente y no como una lista de cifras.</p>
+  </div>
+
+  <div class="callout regla">
+    <div class="callout-eyebrow">Principio rector del diplomado</div>
+    <h4>No basta con calcular un valor p</h4>
+    <p>Lo decisivo es <strong>comunicar qué significa, qué decisión orienta y con qué grado de incertidumbre</strong>. La IA generativa es una aliada poderosa para esa traducción, siempre que el profesional conserve el control sobre lo que se afirma y lo que se omite. Este es el eje pedagógico del programa: el <em>storytelling de datos</em>.</p>
+  </div>
+
+  <h3 class="section-subtitle">1.2 Ejemplos cotidianos y profesionales del impacto de la IA</h3>
+  <div class="prose">
+    <p>En un primer nivel, la IA ya forma parte de muchas decisiones diarias sin que advirtamos su presencia: filtros de correo, recomendaciones de música, rutas de navegación, traducción automática o corrección ortográfica. Estos casos no son centrales para nuestro programa, pero permiten <strong>desmitificar a la IA</strong>: no es una entidad mágica, sino un sistema que reconoce patrones en datos y los aplica a una entrada nueva.</p>
+    <p>Lo que distingue al uso cotidiano del uso profesional es que en el primero rara vez se necesita justificar el resultado: si la ruta sugerida es inadecuada, elegimos otra. En el segundo, en cambio, cada resultado puede tener consecuencias clínicas, financieras o académicas, y por tanto debe ser <strong>auditable</strong>. Es precisamente ahí donde se concentra el aprendizaje del diplomado.</p>
+  </div>
+
+  <div class="profiles-grid">
+
+    <div class="profile-card">
+      <div class="profile-tag">
+        <div class="pt-num">Perfil 01</div>
+        <h4>Clínico · Salud / Laboratorio</h4>
+      </div>
+      <div class="profile-body">
+        <p><span class="pb-label">Situación</span>Una médica adscrita a cardiología necesita comparar la presión arterial sistólica entre dos grupos de pacientes (tratamiento estándar vs. nuevo esquema antihipertensivo). Cuenta con un archivo de Excel de 240 registros recibido del residente, pero no domina la elección de la prueba estadística ni la verificación de sus supuestos.</p>
+        <p><span class="pb-label">Antes</span>Solicitaba apoyo al estadístico de la unidad, con espera promedio de dos semanas y, en ocasiones, con un reporte difícil de interpretar.</p>
+        <p><span class="pb-label">Ahora</span>Comparte el archivo con <strong>Claude AI</strong> y solicita una guía paso a paso. El asistente le indica verificar normalidad en ambos grupos, le explica cómo interpretar Shapiro-Wilk y propone t de Student si se cumplen supuestos, o Mann-Whitney si no. En <strong>Julius AI</strong> ejecuta el análisis con intervalo de confianza y tamaño de efecto. La consulta al estadístico no desaparece: se transforma. Ahora llega con una pregunta más precisa.</p>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-tag">
+        <div class="pt-num">Perfil 02</div>
+        <h4>Gestión · Operaciones y Finanzas</h4>
+      </div>
+      <div class="profile-body">
+        <p><span class="pb-label">Situación</span>Un coordinador de operaciones de una PyME prepara el reporte mensual para el comité directivo. Los datos provienen de cuatro fuentes —CRM, sistema de tickets, hoja de cobranza, registro de incidencias— y, hasta ahora, se consolidan a mano en una hoja de cálculo cuya última versión nunca coincide con la anterior.</p>
+        <p><span class="pb-label">Antes</span>El reporte tomaba tres días al mes y los hallazgos llegaban demasiado tarde para actuar.</p>
+        <p><span class="pb-label">Ahora</span>Centraliza la captura en <strong>Baserow</strong>, exporta el dataset consolidado, lo lleva a <strong>Julius AI</strong> para limpieza guiada y solicita a <strong>Claude AI</strong> la redacción de un informe ejecutivo de una página con hallazgos, implicaciones y recomendaciones. El proceso completo, una vez establecido, no excede los treinta minutos.</p>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-tag">
+        <div class="pt-num">Perfil 03</div>
+        <h4>Ciencias sociales · Docencia e investigación</h4>
+      </div>
+      <div class="profile-body">
+        <p><span class="pb-label">Situación</span>Una docente-investigadora prepara un artículo derivado de una encuesta aplicada a 380 estudiantes universitarios sobre hábitos de estudio. Necesita describir la muestra, comparar grupos por sexo y modalidad de estudio, y discutir el tamaño de efecto.</p>
+        <p><span class="pb-label">Antes</span>Esperaba dos meses la revisión metodológica de un colega externo. El artículo se enviaba tarde a la convocatoria.</p>
+        <p><span class="pb-label">Ahora</span>Usa <strong>Perplexity</strong> para confirmar referencias actualizadas, <strong>Claude AI</strong> para revisar la estructura argumental y la coherencia interna entre objetivos, hipótesis y resultados, <strong>Julius AI</strong> para ejecutar análisis y producir visualizaciones, y <strong>Gemini</strong> para integrar los componentes en un documento compartido con coautores. El artículo se envía a tiempo y deja sistematizado el plan de análisis para reutilizarlo con sus tesistas.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout alerta">
+    <div class="callout-eyebrow">Honestidad metodológica</div>
+    <h4>Lo que estos ejemplos NO afirman</h4>
+    <p>La IA no convierte en sencillo lo que es genuinamente complejo, ni sustituye la formación estadística. Lo que muestran estos casos es que <strong>la barrera de entrada al análisis riguroso se ha reducido drásticamente</strong>: hoy es razonable que un profesional con formación de licenciatura, sin experiencia previa en estadística avanzada, pueda producir informes defendibles si dispone de un mapa claro del stack, una metodología consistente y criterio crítico para supervisar los resultados.</p>
+  </div>
+
+  <!-- ====== EJERCICIO 1 ====== -->
+  <div class="exercise-card" id="ejercicio-1">
+    <div class="exercise-header">
+      <div class="eh-info">
+        <div class="eh-eyebrow">Ejercicio 1 · Discusión en clase</div>
+        <h4>¿Qué hace bien la IA y qué requiere supervisión?</h4>
+      </div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">10 min</span>
+        <span class="exercise-tag">Discusión</span>
+      </div>
+    </div>
+    <div class="exercise-body">
+      <p>Lea cada afirmación y decida si es una tarea en la que <strong>la IA opera con solvencia</strong> o si <strong>requiere supervisión cercana</strong>. Comentaremos las respuestas en plenaria.</p>
+      <div id="quiz1-contenedor"></div>
+    </div>
+  </div>
+
+  <div class="callout regla">
+    <div class="callout-eyebrow">Síntesis del Tema 1</div>
+    <h4>La IA es un copiloto, no un piloto</h4>
+    <p>La inteligencia artificial generativa transforma el análisis de datos al integrar tres rasgos: comprende lenguaje natural, procesa documentos extensos y produce resultados ejecutables. Su impacto se aprecia tanto en la fase de análisis como en la de presentación. En todos los casos, el profesional conserva el rol de <strong>supervisor crítico</strong>.</p>
+  </div>
+</section>
+
+<!-- ===========================================
+     TEMA 2 — HERRAMIENTAS DEL STACK
+     =========================================== -->
+<section class="frame section-spacer" id="tema-2">
+  <div class="section-eyebrow">Tema 2 · El stack del diplomado</div>
+  <h2 class="section-title">Seis herramientas, un solo criterio profesional al centro</h2>
+  <p class="section-lead">El Diplomado 021-26 no enseña una sola herramienta. Enseña a orquestar un ecosistema de seis aplicaciones complementarias, donde cada una tiene una vocación específica dentro del ciclo del dato. La metáfora institucional es la de una rueda: en el centro, el criterio del profesional; alrededor, las herramientas, cada una atendiendo una etapa del trabajo analítico.</p>
+
+  <div class="callout dorado">
+    <div class="callout-eyebrow">Decisión institucional del IEFPI</div>
+    <h4>Claude AI es la inteligencia artificial principal del Diplomado 021-26</h4>
+    <p>La mayor parte de los flujos de razonamiento, análisis de documentos extensos, redacción de reportes ejecutivos y elaboración de tableros narrativos se desarrollarán con esta herramienta. Las demás aplicaciones del stack se utilizan en etapas específicas: <strong>Julius AI</strong> para cálculo estadístico, <strong>ChatGPT</strong> para consulta interactiva (asistente SEPA), <strong>Perplexity</strong> para verificación de fuentes, <strong>Baserow</strong> para gestión de bases y <strong>Gemini</strong> para integración con Google Workspace.</p>
+  </div>
+
+  <p class="prose"><strong>Cada tarjeta incluye el enlace de acceso o registro de la herramienta.</strong> Recuerda que todas operan en sus planes gratuitos o de bajo costo y se utilizan desde el navegador.</p>
+
+  <div class="stack-grid">
+
+    <!-- CLAUDE AI -->
+    <article class="tool-card principal" data-tool="claude">
+      <div class="tool-head">
+        <div class="tool-eyebrow">Anthropic · Copiloto principal</div>
+        <h3>Claude AI</h3>
+        <span class="tool-badge">IA principal</span>
+      </div>
+      <div class="tool-body">
+        <span class="tool-tag">Razonamiento · Documentos · Reportes</span>
+        <p>Asistente conversacional con razonamiento avanzado, comprensión de contextos extensos y producción de reportes profesionales. Lee documentos largos sin perder el hilo, sigue indicaciones con múltiples pasos encadenados y produce archivos descargables.</p>
+        <p><strong>Componentes clave:</strong> chat, carga de archivos, <em>Proyectos</em> (espacios persistentes con instrucciones permanentes) y <em>Artefactos</em> (salidas visuales o interactivas).</p>
+        <div class="tool-use">
+          <strong>Usalo para</strong>
+          Lectura de protocolos, plan de análisis, redacción del informe ejecutivo, manejo del Proyecto integrador a lo largo de las 16 semanas.
+        </div>
+        <a class="tool-link" href="https://claude.ai" target="_blank" rel="noopener">Acceder a claude.ai →</a>
+      </div>
+    </article>
+
+    <!-- JULIUS AI -->
+    <article class="tool-card" data-tool="julius">
+      <div class="tool-head">
+        <div class="tool-eyebrow">Cálculo y diagnóstico</div>
+        <h3>Julius AI</h3>
+      </div>
+      <div class="tool-body">
+        <span class="tool-tag">Estadística · Dashboards · Archivos</span>
+        <p>Especializado en análisis cuantitativo a partir de archivos (Excel o CSV). Reconoce variables, sugiere análisis pertinentes, calcula descriptivas, verifica supuestos, ejecuta paramétricas y no paramétricas, ajusta regresión y produce gráficos por objetivo.</p>
+        <p><strong>Cada resultado incluye la sintaxis o el fragmento de código utilizado</strong>, lo que aporta reproducibilidad.</p>
+        <div class="tool-use">
+          <strong>Regla práctica</strong>
+          Usa Julius para <em>ejecutar</em> el análisis y Claude para <em>interpretar y comunicar</em>. Julius produce el qué; Claude precisa el por qué y el para qué.
+        </div>
+        <a class="tool-link" href="https://julius.ai" target="_blank" rel="noopener">Acceder a julius.ai →</a>
+      </div>
+    </article>
+
+    <!-- CHATGPT -->
+    <article class="tool-card" data-tool="chatgpt">
+      <div class="tool-head">
+        <div class="tool-eyebrow">Apoyo conceptual</div>
+        <h3>ChatGPT</h3>
+      </div>
+      <div class="tool-body">
+        <span class="tool-tag">Consulta · Explicaciones · SEPA</span>
+        <p>Desarrollado por OpenAI, es el asistente más conocido del público general. En el diplomado cumple un rol particular en la <strong>consolidación conceptual</strong>: pídele que te explique un concepto desde varios ángulos, que proponga preguntas de autoevaluación o te ayude con el guion de una presentación.</p>
+        <p><strong>Nota institucional:</strong> sobre la base de ChatGPT, el IEFPI desarrolló el asistente especializado <em>SEPA Estadística</em>, que integra la metodología Seleccionar–Ejecutar–Procesar–Analizar del diplomado.</p>
+        <div class="tool-use">
+          <strong>Usalo para</strong>
+          Aclaración de conceptos, borradores cortos, autoevaluación, preparación de guiones y consulta del asistente SEPA del IEFPI.
+        </div>
+        <a class="tool-link" href="https://chatgpt.com" target="_blank" rel="noopener">Acceder a chatgpt.com →</a>
+      </div>
+    </article>
+
+    <!-- PERPLEXITY -->
+    <article class="tool-card" data-tool="perplexity">
+      <div class="tool-head">
+        <div class="tool-eyebrow">Verificación y fuentes</div>
+        <h3>Perplexity AI</h3>
+      </div>
+      <div class="tool-body">
+        <span class="tool-tag">Búsqueda · Citas verificables</span>
+        <p>Híbrido entre motor de búsqueda y asistente conversacional. Ante una pregunta, no genera la respuesta solo desde su entrenamiento: consulta fuentes vigentes en la web, las sintetiza y devuelve la respuesta acompañada de las <strong>citas correspondientes</strong>. Esa trazabilidad la convierte en la herramienta de referencia para fundamentar metodológicamente una decisión.</p>
+        <div class="tool-use">
+          <strong>Recomendación operativa</strong>
+          Cuando Claude o ChatGPT te sugieran citar una referencia específica, verifícala primero en Perplexity. Esta práctica evita uno de los errores más frecuentes asociados a la IA: la inclusión de referencias inexistentes.
+        </div>
+        <a class="tool-link" href="https://www.perplexity.ai" target="_blank" rel="noopener">Acceder a perplexity.ai →</a>
+      </div>
+    </article>
+
+    <!-- BASEROW -->
+    <article class="tool-card" data-tool="baserow">
+      <div class="tool-head">
+        <div class="tool-eyebrow">Recolección y gestión del dato</div>
+        <h3>Baserow</h3>
+      </div>
+      <div class="tool-body">
+        <span class="tool-tag">Bases sin código · Formularios · Vistas</span>
+        <p>No es propiamente IA generativa, pero forma parte del stack porque atiende una etapa decisiva: <strong>la recolección y gestión estructurada</strong> de la información. Plataforma de bases de datos sin código, accesible desde navegador, permite construir tablas relacionadas, formularios públicos de captura, vistas filtradas y trazabilidad de cambios.</p>
+        <p>Es la herramienta de cabecera del <strong>Módulo II</strong>: cada participante diseñará en Baserow su libro de variables y mantendrá la base depurada que alimenta los análisis en Julius.</p>
+        <div class="tool-use">
+          <strong>Usalo para</strong>
+          Libro de variables del proyecto integrador, captura desde el campo, mantenimiento de la base depurada y flujos automatizados.
+        </div>
+        <a class="tool-link" href="https://baserow.io" target="_blank" rel="noopener">Acceder a baserow.io →</a>
+      </div>
+    </article>
+
+    <!-- GEMINI -->
+    <article class="tool-card" data-tool="gemini">
+      <div class="tool-head">
+        <div class="tool-eyebrow">Multimodal · Google Workspace</div>
+        <h3>Gemini</h3>
+      </div>
+      <div class="tool-body">
+        <span class="tool-tag">Multimodal · Workspace · Colaboración</span>
+        <p>Asistente de Google con dos rasgos diferenciadores: capacidad <strong>multimodal</strong> (texto, imágenes, audio y video) y <strong>integración nativa con Google Workspace</strong>. Convierte el trabajo analítico en un puente con los espacios colaborativos donde, en muchas instituciones, ya se redacta y comparte la información.</p>
+        <p><strong>División útil con Claude:</strong> Claude conviene cuando el trabajo se realiza dentro del propio asistente. Gemini conviene cuando se trabaja en Workspace y se busca un copiloto integrado.</p>
+        <div class="tool-use">
+          <strong>Usalo para</strong>
+          Análisis de imágenes y video, transcripción de entrevistas y trabajo directo en Docs, Sheets y Slides.
+        </div>
+        <a class="tool-link" href="https://gemini.google.com" target="_blank" rel="noopener">Acceder a gemini.google.com →</a>
+      </div>
+    </article>
+
+  </div>
+
+  <h3 class="section-subtitle">Cuadro comparativo del stack</h3>
+  <p class="prose">La siguiente tabla sintetiza la división del trabajo entre las seis herramientas. No debe leerse como una asignación rígida, sino como una <strong>orientación inicial</strong> que cada participante adaptará a su flujo concreto.</p>
+
+  <div class="types-table-wrap">
+    <table class="types-table">
+      <thead>
+        <tr>
+          <th style="width: 20%;">Herramienta</th>
+          <th style="width: 32%;">Fortaleza principal</th>
+          <th>Rol en el flujo del diplomado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="type principal">Claude AI</td>
+          <td>Razonamiento, documentos extensos, redacción de reportes y tableros narrativos</td>
+          <td><strong>IA principal · énfasis transversal en todo el programa</strong></td>
+        </tr>
+        <tr>
+          <td class="type">Julius AI</td>
+          <td>Cálculo estadístico sobre archivos, diagnóstico y visualización</td>
+          <td>Cálculo y diagnóstico estadístico</td>
+        </tr>
+        <tr>
+          <td class="type">ChatGPT</td>
+          <td>Consulta interactiva, explicaciones, textos breves</td>
+          <td>Apoyo conceptual · asistente SEPA del IEFPI</td>
+        </tr>
+        <tr>
+          <td class="type">Perplexity AI</td>
+          <td>Búsqueda con citas verificables, síntesis de fuentes</td>
+          <td>Verificación y fundamentación bibliográfica</td>
+        </tr>
+        <tr>
+          <td class="type">Baserow</td>
+          <td>Bases de datos sin código, formularios, vistas, relaciones</td>
+          <td>Recolección y gestión estructurada del dato</td>
+        </tr>
+        <tr>
+          <td class="type">Gemini</td>
+          <td>Análisis multimodal, integración con Google Workspace</td>
+          <td>Trabajo colaborativo en el ecosistema Google</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout alerta">
+    <div class="callout-eyebrow">Advertencias para el uso responsable de Claude AI</div>
+    <h4>Tres reglas que el equipo docente del IEFPI no negocia</h4>
+    <ol>
+      <li><strong>Claude no es un repositorio bibliográfico.</strong> Si le pides referencias, contrástalas con Perplexity AI o la base bibliográfica institucional antes de incluirlas en un informe formal.</li>
+      <li><strong>Claude no debe recibir datos sensibles sin anonimizar.</strong> Antes de compartir bases con nombres, expedientes o identificadores fiscales, sustituye esos campos por códigos.</li>
+      <li><strong>Claude no sustituye el examen crítico.</strong> Toda respuesta debe leerse con la misma atención con que leerías la opinión de un colega: con respeto, con curiosidad y con disposición a discrepar cuando el razonamiento no se sostenga.</li>
+    </ol>
+  </div>
+
+  <!-- ====== EJERCICIO 2 ====== -->
+  <div class="exercise-card" id="ejercicio-2">
+    <div class="exercise-header">
+      <div class="eh-info">
+        <div class="eh-eyebrow">Ejercicio 2 · Práctica de emparejamiento</div>
+        <h4>Cada cosa con su herramienta</h4>
+      </div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">12 min</span>
+        <span class="exercise-tag">Interactivo</span>
+      </div>
+    </div>
+    <div class="exercise-body">
+      <p>Selecciona primero una <strong>tarea</strong> de la columna izquierda y luego la <strong>herramienta</strong> del stack que mejor la atiende como punto de partida. No hay asignación única absoluta: razona qué herramienta cubre mejor cada etapa.</p>
+      <div class="match-grid">
+        <div class="match-col">
+          <h5>① Tareas</h5>
+          <div id="col-tareas"></div>
+        </div>
+        <div class="match-col">
+          <h5>② Herramientas</h5>
+          <div id="col-herramientas"></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="btn-line muted" type="button" onclick="reiniciarEmparejar()">Reiniciar</button>
+        <span id="estado-emparejar" class="match-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout regla">
+    <div class="callout-eyebrow">Síntesis del Tema 2</div>
+    <h4>Stack orquestado, criterio profesional al centro</h4>
+    <p>El stack se compone de seis herramientas complementarias. <strong>Claude AI</strong> orquesta razonamiento, documentos extensos y reportes; <strong>Julius</strong> ejecuta el análisis; <strong>ChatGPT</strong> acompaña la consulta y soporta el asistente SEPA; <strong>Perplexity</strong> verifica fuentes; <strong>Baserow</strong> gestiona el dato; <strong>Gemini</strong> integra el trabajo con Workspace. En el centro permanece, siempre, el criterio del profesional.</p>
+  </div>
+</section>
+
+<!-- ===========================================
+     TEMA 3 — SABER PREGUNTAR
+     =========================================== -->
+<section class="frame section-spacer" id="tema-3">
+  <div class="section-eyebrow">Tema 3 · Saber preguntar</div>
+  <h2 class="section-title">El prompt y la configuración: <em style="font-style:italic;color:var(--focal);">la primera competencia operativa</em></h2>
+  <p class="section-lead">Las herramientas son potentes, pero su utilidad depende decisivamente de la calidad de las instrucciones que reciben. Un mismo asistente puede entregar una respuesta superficial o un análisis de gran profundidad, según la formulación del usuario. La diferencia entre una respuesta genérica y una respuesta profesional rara vez está en la herramienta: <strong>está en el prompt</strong>.</p>
+
+  <h3 class="section-subtitle">3.1 Anatomía del prompt</h3>
+  <div class="prose">
+    <p>Un <strong>prompt</strong> es la instrucción escrita que el usuario envía al asistente. Aunque su forma más simple sea una pregunta breve, los prompts profesionales tienen una estructura interna que asegura claridad, contexto y verificabilidad. La anatomía recomendada para el Diplomado 021-26 se organiza en <strong>seis componentes</strong>:</p>
+  </div>
+
+  <div class="anat-grid">
+    <div class="anat-card">
+      <div class="anat-num">01</div>
+      <h4>Rol</h4>
+      <p>Quién debe ser el asistente para responder.<em>Actúa como estadístico aplicado especializado en investigación clínica.</em></p>
+    </div>
+    <div class="anat-card">
+      <div class="anat-num">02</div>
+      <h4>Contexto</h4>
+      <p>Información de la situación, los datos disponibles y la audiencia.<em>Soy médica de cardiología; cuento con 240 pacientes en dos grupos…</em></p>
+    </div>
+    <div class="anat-card">
+      <div class="anat-num">03</div>
+      <h4>Objetivo</h4>
+      <p>Qué se requiere obtener al final.<em>Comparar la presión arterial sistólica entre los dos grupos.</em></p>
+    </div>
+    <div class="anat-card">
+      <div class="anat-num">04</div>
+      <h4>Restricciones</h4>
+      <p>Reglas, criterios y límites que la respuesta debe respetar.<em>Reportar intervalo de confianza al 95 % y tamaño de efecto.</em></p>
+    </div>
+    <div class="anat-card">
+      <div class="anat-num">05</div>
+      <h4>Formato</h4>
+      <p>Estructura esperada de la salida.<em>En tres bloques: supuestos, prueba con justificación, interpretación.</em></p>
+    </div>
+    <div class="anat-card">
+      <div class="anat-num">06</div>
+      <h4>Verificación</h4>
+      <p>Cómo el asistente debe validar su propia respuesta.<em>Antes de cerrar, señala explícitamente las limitaciones.</em></p>
+    </div>
+  </div>
+
+  <div class="teacher-says">
+    <div class="teacher-avatar">JL</div>
+    <div class="teacher-says-content">
+      <div class="ts-label">El docente lo dice así</div>
+      <p>Dedicar dos minutos adicionales a estructurar el prompt suele ahorrar veinte minutos de iteraciones posteriores. <strong>Una buena pregunta vale más que diez consultas</strong>. Lo que aprenderán en esta unidad y consolidarán durante todo el diplomado es, ante todo, una forma profesional de preguntar.</p>
+    </div>
+  </div>
+
+  <!-- ====== EJERCICIO 3 — CONSTRUCTOR DE PROMPTS ====== -->
+  <div class="exercise-card" id="ejercicio-3">
+    <div class="exercise-header">
+      <div class="eh-info">
+        <div class="eh-eyebrow">Ejercicio 3 · Construcción guiada</div>
+        <h4>Construye tu primer prompt profesional</h4>
+      </div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">15 min</span>
+        <span class="exercise-tag">Práctica</span>
+      </div>
+    </div>
+    <div class="exercise-body">
+      <p>Completa los seis campos con tu propio caso —clínico, de gestión o académico—. El prompt completo se construirá abajo en tiempo real, listo para copiar y pegar en Claude AI.</p>
+
+      <div class="builder-fields">
+        <div class="bf-field">
+          <label for="cp-rol"><span class="bf-num">1</span>Rol</label>
+          <textarea id="cp-rol" placeholder="Actúa como estadístico aplicado especializado en…"></textarea>
+        </div>
+        <div class="bf-field">
+          <label for="cp-contexto"><span class="bf-num">2</span>Contexto</label>
+          <textarea id="cp-contexto" placeholder="Soy [perfil profesional]. Cuento con [datos]. La audiencia es…"></textarea>
+        </div>
+        <div class="bf-field">
+          <label for="cp-objetivo"><span class="bf-num">3</span>Objetivo</label>
+          <textarea id="cp-objetivo" placeholder="Necesito [analizar / comparar / describir / predecir]…"></textarea>
+        </div>
+        <div class="bf-field">
+          <label for="cp-restricciones"><span class="bf-num">4</span>Restricciones</label>
+          <textarea id="cp-restricciones" placeholder="Reportar IC al 95 % y tamaño de efecto. Lenguaje formal en español…"></textarea>
+        </div>
+        <div class="bf-field">
+          <label for="cp-formato"><span class="bf-num">5</span>Formato</label>
+          <textarea id="cp-formato" placeholder="Entregar la respuesta en bloques: (1) supuestos, (2) prueba, (3) interpretación…"></textarea>
+        </div>
+        <div class="bf-field">
+          <label for="cp-verificacion"><span class="bf-num">6</span>Verificación</label>
+          <textarea id="cp-verificacion" placeholder="Antes de cerrar, revisa que cada afirmación esté respaldada por el dato…"></textarea>
+        </div>
+      </div>
+
+      <div class="preview-label">Tu prompt profesional</div>
+      <div id="preview-prompt" class="preview-prompt" aria-live="polite"></div>
+
+      <div class="builder-actions">
+        <button class="btn-line" type="button" onclick="copiarPromptBuilder(this)">📋 Copiar prompt</button>
+        <button class="btn-line muted" type="button" onclick="rellenarEjemplo()">Cargar ejemplo clínico</button>
+        <button class="btn-line muted" type="button" onclick="limpiarPrompt()">Limpiar</button>
+        <span id="aviso-copiar" class="builder-aviso"></span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-subtitle">Plantilla SEPA · cuatro pasos para estructurar el flujo</h3>
+  <p class="prose">Para facilitar la incorporación de la estructura del prompt en el trabajo cotidiano, el IEFPI propone la plantilla <strong>SEPA</strong>, que guía al participante a través de las etapas que un análisis estadístico recorre habitualmente:</p>
+
+  <div class="types-table-wrap">
+    <table class="types-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Paso</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="type">S — Seleccionar</td><td>Selecciono el procedimiento adecuado al diseño, al tipo de variables y a los supuestos verificables.</td></tr>
+        <tr><td class="type">E — Ejecutar</td><td>Ejecuto el cálculo del procedimiento elegido sobre los datos disponibles.</td></tr>
+        <tr><td class="type">P — Procesar</td><td>Proceso las salidas: tabulo, visualizo y verifico la calidad técnica del análisis.</td></tr>
+        <tr><td class="type">A — Analizar</td><td>Analizo en términos sustantivos, traduzco a la audiencia y registro decisiones, limitaciones y referencias.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout alerta">
+    <div class="callout-eyebrow">Errores frecuentes al escribir prompts</div>
+    <h4>Lo que la experiencia con generaciones anteriores nos enseñó</h4>
+    <ul>
+      <li><strong>Prompt demasiado breve.</strong> «Hazme el análisis» produce respuestas genéricas. Falta contexto, objetivo y restricciones.</li>
+      <li><strong>Confundir al asistente con un buscador.</strong> «¿Cuál es la mejor prueba?» sin describir diseño, variables ni supuestos abre demasiadas posibilidades.</li>
+      <li><strong>No proporcionar el dataset o el documento</strong> cuando la pregunta se refiere a datos concretos.</li>
+      <li><strong>No especificar la audiencia.</strong> La misma información se redacta distinto para un comité ejecutivo, un comité de bioética o un grupo de alumnos.</li>
+      <li><strong>No solicitar la justificación.</strong> Si solo pides el resultado, el asistente entregará un resultado. Si pides la justificación, entregará el razonamiento que permite verificarlo.</li>
+      <li><strong>Aceptar la primera respuesta sin iterar.</strong> Un prompt profesional rara vez se completa en una sola interacción. Lo habitual son dos o tres rondas de ajustes.</li>
+    </ul>
+  </div>
+
+  <h3 class="section-subtitle">3.2 Configuración de la IA</h3>
+  <div class="prose">
+    <p>Una vez dominada la estructura del prompt, el segundo elemento clave es la <strong>configuración de la herramienta</strong>. La mayoría de los asistentes contemporáneos ofrecen decisiones que afectan, de manera no trivial, la calidad de la respuesta. Tres son las más relevantes para el trabajo del diplomado.</p>
+  </div>
+
+  <h3 class="section-subtitle" style="margin-top:32px;font-size:22px;">3.2.1 Modelos de lenguaje</h3>
+  <div class="prose">
+    <p>Las herramientas conversacionales no operan con un único motor: en su interior existen distintos modelos, cada uno con un perfil específico de capacidades, velocidad y costo. Conviene pensar en el modelo como <strong>el motor del automóvil</strong>: un mismo asistente puede ofrecer varios motores —rápido y ligero, equilibrado, potente— y el usuario elige el más adecuado a la tarea.</p>
+    <p>Los rasgos a considerar al elegir un modelo son:</p>
+    <ul>
+      <li><strong>Capacidad de razonamiento.</strong> Los modelos más avanzados resuelven mejor problemas con múltiples pasos encadenados: verificar supuestos, ejecutar cálculos, interpretar resultados y proponer recomendaciones. Para el grueso de los análisis del diplomado, conviene elegir el modelo más capaz disponible.</li>
+      <li><strong>Tamaño del contexto.</strong> Cantidad de texto que el modelo puede mantener simultáneamente en su memoria de trabajo. Para protocolos completos, capítulos de tesis o bases con cientos de registros, el contexto amplio es decisivo.</li>
+      <li><strong>Velocidad.</strong> Los modelos ligeros responden más rápido y resultan adecuados para consultas breves o aclaraciones conceptuales.</li>
+      <li><strong>Costo.</strong> Los modelos más avanzados suelen requerir planes de pago. El plan gratuito es suficiente para iniciarse; los planes de pago se justifican cuando se incorpora la IA al trabajo cotidiano.</li>
+    </ul>
+  </div>
+
+  <div class="callout dorado">
+    <div class="callout-eyebrow">Regla práctica para elegir modelo</div>
+    <h4>Modelo predeterminado vs. modelo avanzado: cuándo cambiar</h4>
+    <p>Para tareas exploratorias y consultas breves, usa el modelo predeterminado. Para análisis que sostienen una decisión profesional —elección de pruebas, redacción de informes ejecutivos, revisión de un manuscrito— <strong>selecciona el modelo más avanzado disponible</strong>. La diferencia de calidad justifica con creces la diferencia de tiempo o de costo.</p>
+  </div>
+
+  <h3 class="section-subtitle" style="margin-top:32px;font-size:22px;">3.2.2 Configuración de las fuentes</h3>
+  <div class="prose">
+    <p>Los asistentes conversacionales acceden a la información de tres maneras complementarias:</p>
+  </div>
+
+  <div class="feats-grid">
+    <div class="feat-card">
+      <div class="feat-head">
+        <div class="fh-num">Fuente 01</div>
+        <h3>Conocimiento del entrenamiento</h3>
+      </div>
+      <div class="feat-body">
+        <p>Es el conocimiento de fondo del modelo. Tiene un <strong>corte temporal</strong>: el modelo desconoce eventos posteriores a la fecha de cierre del entrenamiento. Es suficiente para preguntas conceptuales, históricas o sobre fundamentos teóricos.</p>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-head">
+        <div class="fh-num">Fuente 02</div>
+        <h3>Conocimiento privado · tus documentos</h3>
+      </div>
+      <div class="feat-body">
+        <p>Documentos que subes al chat o al Proyecto: plan de análisis, libro de variables, dataset, manuscrito. <strong>Decisivo para el trabajo del diplomado</strong>: mantén actualizados los documentos del Proyecto, ya que de ellos se nutre la mayor parte de las respuestas.</p>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-head">
+        <div class="fh-num">Fuente 03</div>
+        <h3>Conocimiento en línea · búsqueda web</h3>
+      </div>
+      <div class="feat-body">
+        <p>Algunas herramientas —Perplexity de manera nativa; Claude, ChatGPT y Gemini de manera opcional— pueden consultar la web durante la respuesta. Solicita siempre las fuentes y verifica las más críticas antes de incorporarlas a un trabajo formal.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout concepto">
+    <div class="callout-eyebrow">Una decisión típica de configuración</div>
+    <h4>Tres fuentes para una sola respuesta sólida</h4>
+    <p>Imagina que redactas la introducción de un artículo. Para los <strong>conceptos generales</strong> —¿qué es una variable cualitativa? ¿qué es el sesgo de selección?— basta el conocimiento del entrenamiento. Para el <strong>estado del arte</strong> de los últimos doce meses, activa la búsqueda web o trabaja con Perplexity. Para las <strong>estadísticas de tu propio estudio</strong>, comparte el dataset en el Proyecto. La respuesta más sólida combina las tres fuentes.</p>
+  </div>
+
+  <h3 class="section-subtitle" style="margin-top:32px;font-size:22px;">3.2.3 Niveles de profundidad de la búsqueda</h3>
+  <p class="prose">La búsqueda asistida por IA admite distintos niveles de profundidad. Reconocerlos permite elegir el modo de operación que mejor responde a la pregunta concreta y, sobre todo, al tiempo del que dispones.</p>
+
+  <div class="levels-grid">
+    <div class="level-card" data-level="1">
+      <div class="level-stripe"></div>
+      <div class="level-body">
+        <div class="level-num">Nivel 01</div>
+        <h4>Respuesta directa</h4>
+        <span class="level-time">⏱ Segundos</span>
+        <p>El asistente responde con su conocimiento del entrenamiento, sin consultar fuentes externas. Es el modo más rápido. Adecuado para preguntas conceptuales, traducciones breves, aclaraciones o consultas operativas. <strong>No es adecuado</strong> para fundamentar afirmaciones que se van a publicar.</p>
+      </div>
+    </div>
+    <div class="level-card" data-level="2">
+      <div class="level-stripe"></div>
+      <div class="level-body">
+        <div class="level-num">Nivel 02</div>
+        <h4>Búsqueda asistida</h4>
+        <span class="level-time">⏱ Algunos segundos</span>
+        <p>El asistente consulta un conjunto acotado de fuentes en línea y devuelve la síntesis con las citas correspondientes. Es el modo habitual de Perplexity y una opción seleccionable en Claude, ChatGPT y Gemini. Resulta adecuado para <strong>temas actuales y verificación puntual</strong>.</p>
+      </div>
+    </div>
+    <div class="level-card" data-level="3">
+      <div class="level-stripe"></div>
+      <div class="level-body">
+        <div class="level-num">Nivel 03</div>
+        <h4>Investigación profunda</h4>
+        <span class="level-time">⏱ Varios minutos</span>
+        <p>Algunos asistentes recorren decenas o cientos de fuentes y devuelven un informe documentado. Es el modo más lento y costoso, pero produce salidas que se aproximan a una <strong>revisión preliminar de la literatura</strong>. Útil para protocolos, propuestas o marcos teóricos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== EJERCICIO 4 ====== -->
+  <div class="exercise-card" id="ejercicio-4">
+    <div class="exercise-header">
+      <div class="eh-info">
+        <div class="eh-eyebrow">Ejercicio 4 · Decisión de nivel</div>
+        <h4>¿Qué nivel de profundidad usarías?</h4>
+      </div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">8 min</span>
+        <span class="exercise-tag">Reflexión</span>
+      </div>
+    </div>
+    <div class="exercise-body">
+      <p>Para cada situación, elige el nivel más adecuado. Comentaremos las decisiones en plenaria.</p>
+      <div id="quiz4-contenedor"></div>
+    </div>
+  </div>
+
+  <div class="callout regla">
+    <div class="callout-eyebrow">Síntesis del Tema 3</div>
+    <h4>Saber preguntar es la primera competencia operativa del diplomado</h4>
+    <p>Un prompt profesional se compone de <strong>seis elementos</strong>: rol, contexto, objetivo, restricciones, formato y verificación. La configuración de la herramienta —modelo, fuentes y profundidad— es la otra cara de la moneda. La calidad del análisis depende, antes que de la herramienta, de la calidad de la pregunta y de la configuración elegida.</p>
+  </div>
+</section>
+
+<!-- ===========================================
+     ÉTICA Y USO RESPONSABLE
+     =========================================== -->
+<section class="frame section-spacer" id="etica">
+  <div class="section-eyebrow">Transversal · Competencia 6</div>
+  <h2 class="section-title">Ética estadística y uso responsable de IA</h2>
+  <p class="section-lead">La sexta competencia transversal del Diplomado 021-26 se desarrolla en todos los módulos, pero comienza a operarse <strong>desde esta primera unidad</strong>. Aprender a utilizar el stack sin establecer al mismo tiempo las prácticas éticas que lo enmarcan es la forma más rápida de generar problemas posteriores: informes con afirmaciones imposibles de respaldar, referencias inventadas, decisiones tomadas sobre datos sesgados, vulneraciones a la privacidad.</p>
+
+  <div class="prose">
+    <p>La política institucional del IEFPI se inspira en dos marcos reconocidos internacionalmente: las <strong>directrices éticas de la American Statistical Association</strong> (ASA, 2018) para la práctica profesional y los <strong>principios FAIR</strong> para la gestión responsable de datos científicos (datos hallables, accesibles, interoperables y reutilizables). De estas referencias se derivan los seis principios que adoptarás desde la Semana 1.</p>
+  </div>
+
+  <div class="principios-grid">
+    <div class="principio-card">
+      <div class="principio-num">01</div>
+      <h4>Anonimización</h4>
+      <p>Antes de compartir datos con un asistente de IA, retira o sustituye por códigos los campos identificadores: nombres, expedientes, fechas de nacimiento, teléfonos, direcciones, identificadores fiscales.</p>
+    </div>
+    <div class="principio-card">
+      <div class="principio-num">02</div>
+      <h4>Registro de prompts y fuentes</h4>
+      <p>Conserva una <strong>bitácora</strong> con los prompts utilizados, las herramientas empleadas, las fuentes consultadas y las decisiones tomadas. El proyecto integrador exige esta bitácora como evidencia.</p>
+    </div>
+    <div class="principio-card">
+      <div class="principio-num">03</div>
+      <h4>Verificación de afirmaciones</h4>
+      <p>No traslades una afirmación de un asistente a un informe formal sin contrastarla. Para referencias bibliográficas y normativa específica, utiliza <strong>Perplexity AI</strong> o las bases institucionales.</p>
+    </div>
+    <div class="principio-card">
+      <div class="principio-num">04</div>
+      <h4>Reconocimiento de limitaciones</h4>
+      <p>Reporta explícitamente las limitaciones: tamaño de muestra, sesgos de selección, datos faltantes, decisiones controvertidas. Una limitación reconocida fortalece el reporte; una limitación oculta lo invalida.</p>
+    </div>
+    <div class="principio-card">
+      <div class="principio-num">05</div>
+      <h4>Transparencia sobre el uso de IA</h4>
+      <p>Cuando un producto académico, clínico o ejecutivo se haya elaborado con asistencia de IA, declararlo en una nota metodológica. La transparencia protege al autor y al lector.</p>
+    </div>
+    <div class="principio-card">
+      <div class="principio-num">06</div>
+      <h4>Respeto a la propiedad intelectual</h4>
+      <p>Cita con corrección las fuentes consultadas. La IA <strong>no exime</strong> del cumplimiento de las normas de citación; las refuerza, porque facilita la recuperación de las referencias.</p>
+    </div>
+  </div>
+
+  <!-- ====== EJERCICIO ÉTICA ====== -->
+  <div class="exercise-card" id="ejercicio-etica">
+    <div class="exercise-header">
+      <div class="eh-info">
+        <div class="eh-eyebrow">Ejercicio 5 · Dilemas éticos</div>
+        <h4>Casos basados en situaciones reales</h4>
+      </div>
+      <div class="exercise-tags">
+        <span class="exercise-tag time">10 min</span>
+        <span class="exercise-tag">Discusión</span>
+      </div>
+    </div>
+    <div class="exercise-body">
+      <p>Lee cada escenario y elige la actuación correcta. Estos casos se basan en situaciones observadas por el equipo docente del IEFPI en generaciones anteriores.</p>
+      <div id="quizEtica-contenedor"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================
+     CIERRE Y RETO
+     =========================================== -->
+<section class="frame section-spacer" id="cierre">
+  <div class="section-eyebrow">Cierre de la sesión</div>
+  <h2 class="section-title">Síntesis y reto de la Semana 1</h2>
+
+  <div class="cierre-stage">
+    <div class="cierre-eyebrow">Lo que se llevan de hoy</div>
+    <h3>El profesional al centro · la IA al servicio</h3>
+    <p>Lo que aprendieron en esta unidad no es a usar seis herramientas, sino a orquestarlas con criterio. La estadística no se enseña aquí como una colección de pruebas memorizables, sino como un sistema de decisiones que, apoyado por un stack de IA cuidadosamente orquestado, transforma datos en decisiones informadas.</p>
+    <div class="cierre-quote">«La IA es un copiloto, no un piloto. La responsabilidad final, la verificación crítica y la decisión profesional permanecen siempre en manos suyas.»</div>
+  </div>
+
+  <div class="callout dorado">
+    <div class="callout-eyebrow">Reto de la Semana 1 · Antes de la próxima sesión</div>
+    <h4>Tres tareas concretas para tu bitácora del proyecto integrador</h4>
+    <ol>
+      <li>Crea una cuenta en <strong><a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--iefpi-azul);">Claude AI</a></strong> y configura un Proyecto llamado «Diplomado 021-26 · Mi proyecto integrador». En las instrucciones permanentes indica: <em>responder en español formal, usar estándares APA y reportar siempre intervalos de confianza y tamaños de efecto</em>.</li>
+      <li>Identifica <strong>un problema profesional propio</strong> que te interese resolver durante el diplomado y redacta el primer prompt aplicando los seis componentes vistos hoy.</li>
+      <li>Envía ese prompt a Claude AI e <strong>itera al menos una vez</strong> con base en su respuesta. Guarda captura del prompt original, el prompt refinado y un extracto de la respuesta en tu bitácora.</li>
+    </ol>
+  </div>
+
+  <h3 class="section-subtitle">Glosario rápido de la unidad</h3>
+  <div class="glosario-grid">
+    <div class="glos-card">
+      <h5>Anatomía del prompt</h5>
+      <p>Estructura interna recomendada: rol, contexto, objetivo, restricciones, formato y verificación.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Artefacto (Claude)</h5>
+      <p>Salida visual o interactiva —gráfico, tablero, formulario, simulador— producida y mostrada al lado de la conversación.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Bitácora del análisis</h5>
+      <p>Registro escrito de herramientas, prompts, fuentes y decisiones tomadas durante un trabajo asistido por IA.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Contexto</h5>
+      <p>Cantidad de texto que el modelo mantiene simultáneamente en su memoria de trabajo. A mayor contexto, mayor capacidad de leer documentos extensos.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Copiloto analítico</h5>
+      <p>Concepción del asistente como apoyo al criterio profesional, no como sustituto. El piloto es siempre el profesional.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Investigación profunda</h5>
+      <p>Modo de operación que recorre decenas o cientos de fuentes en línea para producir un informe sintetizado.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Modelo de lenguaje</h5>
+      <p>Motor computacional que el asistente utiliza para generar sus respuestas. Una misma herramienta puede ofrecer varios modelos.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Plantilla SEPA</h5>
+      <p>Plantilla del IEFPI con cuatro pasos: Seleccionar, Ejecutar, Procesar y Analizar.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Principios FAIR</h5>
+      <p>Criterios para la gestión responsable de datos: hallables, accesibles, interoperables y reutilizables.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Prompt</h5>
+      <p>Instrucción escrita que el usuario envía al asistente. Su calidad determina, en buena medida, la calidad de la respuesta.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Proyecto (Claude)</h5>
+      <p>Espacio de trabajo persistente con documentos, instrucciones permanentes y memoria de las conversaciones.</p>
+    </div>
+    <div class="glos-card">
+      <h5>Stack del diplomado</h5>
+      <p>Conjunto orquestado de seis herramientas: Claude AI, Julius AI, ChatGPT, Perplexity AI, Baserow y Gemini.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-iefpi" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="data:image/jpeg;base64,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" alt="Logo IEFPI" />
+    </div>
+    <div class="footer-text">
+      <h4>Instituto en Educación y Formación Profesional Integral</h4>
+      <p>Diplomado 021-26 · Estadística y Análisis de Datos con Inteligencia Artificial</p>
+      <p>Generación 2026-1 · Módulo 1 · Unidad 1 · Semana 1</p>
+      <p>Web: <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a></p>
+    </div>
+    <div class="footer-cta">
+      <div>Diplomado 021-26</div>
+      <div>Estadística y Análisis de Datos<br/>con Inteligencia Artificial</div>
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Conoce el diplomado →</a>
+    </div>
+  </div>
+  <div class="copyright-strip">
+    Recurso educativo creado por el <strong>Instituto en Educación y Formación Profesional Integral (IEFPI)</strong> · Diplomado 021-26 · Módulo 1, Unidad 1 · Semana 1, Generación 2026-1 · Docente titular: Mtro. José Luis Flores Compadre · Versión pública para consulta y difusión académica.<br/>
+    © 2026 IEFPI · Reproducción con fines educativos permitida citando la fuente.
+  </div>
+</footer>
+
+<script>
+/* ===========================================
+   INTERACTIVIDAD DE LA GUÍA
+   =========================================== */
+
+/* ============================================
+   EJERCICIO 1 — Qué hace bien la IA / requiere supervisión
+   ============================================ */
+const quiz1 = [
+  { texto: 'Redactar la sección de resultados de un reporte sobre la base de un análisis ya ejecutado.', categoria: 'bien' },
+  { texto: 'Sugerir la prueba estadística adecuada para un par de variables específicas, con base en sus tipos y supuestos.', categoria: 'bien' },
+  { texto: 'Afirmar que el tratamiento A causa una mejora en el indicador X, sin que el diseño del estudio lo permita.', categoria: 'supervision' },
+  { texto: 'Ejecutar el cálculo de una prueba t o un ANOVA sobre un dataset cargado y devolver tablas y gráficos.', categoria: 'bien' },
+  { texto: 'Generar visualizaciones por objetivo (comparación, relación, distribución, composición).', categoria: 'bien' },
+  { texto: 'Citar una referencia bibliográfica específica sin contrastar su existencia en bases verificables.', categoria: 'supervision' },
+  { texto: 'Decidir si una intervención debe aplicarse a una población vulnerable a partir de datos no representativos.', categoria: 'supervision' },
+  { texto: 'Traducir un hallazgo técnico a una recomendación ejecutiva con la audiencia apropiada.', categoria: 'bien' }
+];
+
+function renderQuiz1() {
+  const cont = document.getElementById('quiz1-contenedor');
+  if (!cont) return;
+  cont.innerHTML = '';
+  quiz1.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.innerHTML = `
+      <p class="quiz-q">${i + 1}. ${q.texto}</p>
+      <div class="quiz-opts-row">
+        <button class="quiz-opt" data-cat="bien" data-correct="${q.categoria}" type="button">✓ Opera con solvencia</button>
+        <button class="quiz-opt" data-cat="supervision" data-correct="${q.categoria}" type="button">⚠ Requiere supervisión</button>
+      </div>
+      <div class="quiz-fb"></div>
+    `;
+    cont.appendChild(div);
+    div.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        const acierto = b.dataset.cat === b.dataset.correct;
+        const fb = div.querySelector('.quiz-fb');
+        fb.classList.add('show', acierto ? 'right' : 'wrong');
+        div.querySelectorAll('button').forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.cat === btn.dataset.correct) btn.classList.add('right');
+          else if (btn === b) btn.classList.add('wrong');
+        });
+        if (acierto) {
+          fb.textContent = b.dataset.correct === 'bien'
+            ? '✓ Correcto. Es una tarea que la IA actual ejecuta con buena calidad cuando el flujo está bien planteado.'
+            : '✓ Correcto. Esta tarea exige el juicio profesional como insustituible y no debe delegarse al asistente.';
+        } else {
+          fb.textContent = '✗ La respuesta correcta es: ' + (b.dataset.correct === 'bien'
+            ? 'Opera con solvencia. La IA puede ejecutar esta tarea con calidad suficiente bajo supervisión profesional.'
+            : 'Requiere supervisión cercana. Aquí el juicio profesional es insustituible.');
+        }
+      });
+    });
+  });
+}
+renderQuiz1();
+
+/* ============================================
+   EJERCICIO 2 — Emparejar tareas con herramientas
+   ============================================ */
+const tareas = [
+  { id: 't1', texto: 'Leer un protocolo completo de investigación y proponer plan de análisis con justificación.', herramienta: 'claude' },
+  { id: 't2', texto: 'Verificar que una referencia bibliográfica realmente existe y obtener su cita correcta.', herramienta: 'perplexity' },
+  { id: 't3', texto: 'Cargar un Excel de 240 pacientes y obtener prueba t con intervalo de confianza y tamaño de efecto.', herramienta: 'julius' },
+  { id: 't4', texto: 'Construir un formulario de captura con campos relacionados y vistas filtradas.', herramienta: 'baserow' },
+  { id: 't5', texto: 'Transcribir y resumir una grabación de entrevista mientras se trabaja en Google Docs.', herramienta: 'gemini' },
+  { id: 't6', texto: 'Practicar con el asistente SEPA del IEFPI para resolver dudas conceptuales rápidas.', herramienta: 'chatgpt' }
+];
+const herramientas = [
+  { id: 'claude', nombre: 'Claude AI' },
+  { id: 'julius', nombre: 'Julius AI' },
+  { id: 'chatgpt', nombre: 'ChatGPT (SEPA)' },
+  { id: 'perplexity', nombre: 'Perplexity AI' },
+  { id: 'baserow', nombre: 'Baserow' },
+  { id: 'gemini', nombre: 'Gemini' }
+];
+
+let tareaSeleccionada = null;
+
+function renderEmparejar() {
+  const colTareas = document.getElementById('col-tareas');
+  const colHerr = document.getElementById('col-herramientas');
+  if (!colTareas || !colHerr) return;
+  colTareas.innerHTML = '';
+  colHerr.innerHTML = '';
+
+  tareas.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'match-item';
+    el.dataset.id = t.id;
+    el.dataset.correcta = t.herramienta;
+    el.tabIndex = 0;
+    el.textContent = t.texto;
+    el.addEventListener('click', () => seleccionarTarea(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seleccionarTarea(el); } });
+    colTareas.appendChild(el);
+  });
+
+  const mezcladas = [...herramientas].sort(() => Math.random() - 0.5);
+  mezcladas.forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'match-item match-tool';
+    el.dataset.herramienta = h.id;
+    el.tabIndex = 0;
+    el.textContent = h.nombre;
+    el.addEventListener('click', () => intentarEmparejar(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); intentarEmparejar(el); } });
+    colHerr.appendChild(el);
+  });
+}
+
+function seleccionarTarea(el) {
+  if (el.classList.contains('acertado')) return;
+  document.querySelectorAll('#col-tareas .match-item').forEach(t => t.classList.remove('seleccionado'));
+  el.classList.add('seleccionado');
+  tareaSeleccionada = el;
+  const estado = document.getElementById('estado-emparejar');
+  estado.textContent = '↳ Ahora selecciona la herramienta que corresponde →';
+  estado.className = 'match-status';
+}
+
+function intentarEmparejar(el) {
+  const estado = document.getElementById('estado-emparejar');
+  if (!tareaSeleccionada) {
+    estado.textContent = '↑ Primero selecciona una tarea de la columna izquierda.';
+    estado.className = 'match-status wrong';
+    return;
+  }
+  if (el.classList.contains('acertado')) return;
+
+  const correcto = tareaSeleccionada.dataset.correcta === el.dataset.herramienta;
+  if (correcto) {
+    tareaSeleccionada.classList.remove('seleccionado');
+    tareaSeleccionada.classList.add('acertado');
+    el.classList.add('acertado');
+    estado.textContent = '✓ Correcto. Continúa con la siguiente tarea.';
+    estado.className = 'match-status right';
+    tareaSeleccionada = null;
+    if (document.querySelectorAll('#col-tareas .match-item.acertado').length === tareas.length) {
+      estado.textContent = '★ ¡Excelente! Has emparejado correctamente todas las tareas.';
+      estado.className = 'match-status right';
+    }
+  } else {
+    el.classList.add('fallado');
+    setTimeout(() => el.classList.remove('fallado'), 800);
+    estado.textContent = '✗ No es la mejor herramienta para esa tarea. Intenta con otra.';
+    estado.className = 'match-status wrong';
+  }
+}
+
+function reiniciarEmparejar() {
+  tareaSeleccionada = null;
+  document.getElementById('estado-emparejar').textContent = '';
+  document.getElementById('estado-emparejar').className = 'match-status';
+  renderEmparejar();
+}
+renderEmparejar();
+
+/* ============================================
+   EJERCICIO 3 — Constructor de prompts
+   ============================================ */
+const camposPrompt = ['cp-rol', 'cp-contexto', 'cp-objetivo', 'cp-restricciones', 'cp-formato', 'cp-verificacion'];
+const etiquetasPrompt = ['ROL', 'CONTEXTO', 'OBJETIVO', 'RESTRICCIONES', 'FORMATO', 'VERIFICACIÓN'];
+
+function actualizarPreviewPrompt() {
+  const preview = document.getElementById('preview-prompt');
+  if (!preview) return;
+  const valores = camposPrompt.map(id => document.getElementById(id).value.trim());
+  const algunoLleno = valores.some(v => v.length > 0);
+  if (!algunoLleno) { preview.textContent = ''; return; }
+  let texto = '';
+  valores.forEach((v, i) => {
+    if (v.length > 0) {
+      texto += '【' + etiquetasPrompt[i] + '】\n' + v + '\n\n';
+    }
+  });
+  preview.textContent = texto.trim();
+}
+
+camposPrompt.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', actualizarPreviewPrompt);
+});
+
+function copiarPromptBuilder(btn) {
+  const texto = document.getElementById('preview-prompt').textContent;
+  const aviso = document.getElementById('aviso-copiar');
+  if (!texto.trim()) {
+    aviso.textContent = '⚠ Completa al menos un campo antes de copiar.';
+    aviso.style.color = 'var(--focal)';
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = texto;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    btn.textContent = '✓ Copiado';
+    btn.classList.add('copied');
+    aviso.textContent = 'Prompt copiado. Pégalo en Claude AI.';
+    aviso.style.color = 'var(--good)';
+    setTimeout(() => {
+      btn.textContent = '📋 Copiar prompt';
+      btn.classList.remove('copied');
+      aviso.textContent = '';
+    }, 2800);
+  } catch (e) {
+    aviso.textContent = '⚠ No se pudo copiar automáticamente.';
+    aviso.style.color = 'var(--focal)';
+  }
+  document.body.removeChild(ta);
+}
+
+function rellenarEjemplo() {
+  document.getElementById('cp-rol').value = 'Actúa como estadístico aplicado especializado en investigación clínica cardiovascular.';
+  document.getElementById('cp-contexto').value = 'Soy médica adscrita a un servicio de cardiología. Cuento con un dataset de 240 pacientes distribuidos en dos grupos: tratamiento estándar (n = 120) y nuevo esquema antihipertensivo (n = 120). La variable de interés es la presión arterial sistólica medida en mmHg al cabo de doce semanas.';
+  document.getElementById('cp-objetivo').value = 'Necesito comparar la presión arterial sistólica entre los dos grupos y determinar si la diferencia es clínicamente relevante.';
+  document.getElementById('cp-restricciones').value = 'Reportar intervalo de confianza al 95 % y tamaño de efecto. Lenguaje formal en español. La audiencia es un comité hospitalario, por lo que la interpretación clínica debe ser explícita.';
+  document.getElementById('cp-formato').value = 'Entrega la respuesta en tres bloques: (1) verificación de supuestos paramétricos (normalidad y homocedasticidad); (2) prueba seleccionada con justificación y resultados; (3) interpretación clínica y limitaciones.';
+  document.getElementById('cp-verificacion').value = 'Antes de cerrar, revisa que cada afirmación esté respaldada por el dato y señala explícitamente cualquier limitación derivada del diseño o del tamaño de muestra.';
+  actualizarPreviewPrompt();
+}
+
+function limpiarPrompt() {
+  camposPrompt.forEach(id => { document.getElementById(id).value = ''; });
+  actualizarPreviewPrompt();
+  document.getElementById('aviso-copiar').textContent = '';
+}
+
+/* ============================================
+   EJERCICIO 4 — Niveles de profundidad
+   ============================================ */
+const quiz4 = [
+  {
+    pregunta: 'Un estudiante pregunta en clase qué es el sesgo de selección. Quiere una explicación breve antes de seguir.',
+    opciones: [
+      { texto: 'Nivel 1 · Respuesta directa', correcta: true },
+      { texto: 'Nivel 2 · Búsqueda asistida', correcta: false },
+      { texto: 'Nivel 3 · Investigación profunda', correcta: false }
+    ],
+    explicacion: 'Una consulta conceptual breve se resuelve con el conocimiento del entrenamiento del modelo. No requiere fuentes en línea.'
+  },
+  {
+    pregunta: 'Necesitas verificar si una guía clínica específica fue actualizada en los últimos seis meses y obtener la cita correcta.',
+    opciones: [
+      { texto: 'Nivel 1 · Respuesta directa', correcta: false },
+      { texto: 'Nivel 2 · Búsqueda asistida', correcta: true },
+      { texto: 'Nivel 3 · Investigación profunda', correcta: false }
+    ],
+    explicacion: 'La búsqueda asistida (típica de Perplexity) consulta fuentes acotadas y devuelve la respuesta con las citas correspondientes.'
+  },
+  {
+    pregunta: 'Estás preparando el marco teórico de un protocolo de tesis y necesitas una revisión preliminar de la literatura de los últimos cinco años.',
+    opciones: [
+      { texto: 'Nivel 1 · Respuesta directa', correcta: false },
+      { texto: 'Nivel 2 · Búsqueda asistida', correcta: false },
+      { texto: 'Nivel 3 · Investigación profunda', correcta: true }
+    ],
+    explicacion: 'La investigación profunda recorre decenas o cientos de fuentes y devuelve un informe sintetizado: ideal para marcos teóricos y protocolos.'
+  },
+  {
+    pregunta: 'Le pides al asistente que te explique la diferencia entre una prueba t y una prueba de Mann-Whitney en términos de supuestos.',
+    opciones: [
+      { texto: 'Nivel 1 · Respuesta directa', correcta: true },
+      { texto: 'Nivel 2 · Búsqueda asistida', correcta: false },
+      { texto: 'Nivel 3 · Investigación profunda', correcta: false }
+    ],
+    explicacion: 'Es una consulta conceptual sobre fundamentos teóricos; el conocimiento del entrenamiento es suficiente y la respuesta es inmediata.'
+  }
+];
+
+function renderQuiz4() {
+  const cont = document.getElementById('quiz4-contenedor');
+  if (!cont) return;
+  cont.innerHTML = '';
+  quiz4.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    let opcsHTML = '<div class="quiz-options">';
+    q.opciones.forEach(o => {
+      opcsHTML += `<button class="quiz-opt" data-correct="${o.correcta}" type="button">${o.texto}</button>`;
+    });
+    opcsHTML += '</div>';
+    div.innerHTML = `<p class="quiz-q">${i + 1}. ${q.pregunta}</p>${opcsHTML}<div class="quiz-fb"></div>`;
+    cont.appendChild(div);
+    div.querySelectorAll('.quiz-opt').forEach(b => {
+      b.addEventListener('click', () => {
+        const acierto = b.dataset.correct === 'true';
+        const fb = div.querySelector('.quiz-fb');
+        fb.classList.add('show', acierto ? 'right' : 'wrong');
+        div.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.correct === 'true') btn.classList.add('right');
+          else if (btn === b) btn.classList.add('wrong');
+        });
+        fb.textContent = (acierto ? '✓ Correcto. ' : '✗ ') + q.explicacion;
+      });
+    });
+  });
+}
+renderQuiz4();
+
+/* ============================================
+   EJERCICIO ÉTICA — Dilemas
+   ============================================ */
+const quizEtica = [
+  {
+    pregunta: 'Antes de cargar el dataset de tu clínica con expedientes de 240 pacientes a Claude AI, deberías:',
+    opciones: [
+      { texto: 'Cargarlo tal cual está, total el asistente no almacena información personal.', correcta: false },
+      { texto: 'Sustituir nombres, números de expediente, fechas de nacimiento y otros identificadores por códigos antes de cargarlo.', correcta: true },
+      { texto: 'No cargarlo nunca; mejor describir los datos en el chat.', correcta: false }
+    ],
+    explicacion: 'El principio 1 (Anonimización) obliga a retirar o codificar identificadores personales antes de compartir datos con un asistente de IA.'
+  },
+  {
+    pregunta: 'Claude AI te sugiere citar un artículo de Smith et al. (2023) sobre análisis bayesiano de ensayos clínicos. Antes de incluirlo en tu informe formal, lo correcto es:',
+    opciones: [
+      { texto: 'Incluirlo directamente; Claude no inventa referencias.', correcta: false },
+      { texto: 'Verificarlo en Perplexity AI o en una base de datos institucional para confirmar que existe y que la cita es correcta.', correcta: true },
+      { texto: 'Pedirle a Claude que te confirme la referencia tres veces.', correcta: false }
+    ],
+    explicacion: 'El principio 3 (Verificación de afirmaciones) exige contrastar toda referencia bibliográfica antes de incluirla en un informe formal. Las referencias inventadas son uno de los errores más frecuentes asociados a la IA.'
+  },
+  {
+    pregunta: 'Tu informe ejecutivo se elaboró en parte con asistencia de Claude AI. En términos éticos, lo correcto es:',
+    opciones: [
+      { texto: 'No mencionarlo; el informe es de tu autoría intelectual.', correcta: false },
+      { texto: 'Declararlo en una nota metodológica para garantizar la transparencia ante el lector y el autor.', correcta: true },
+      { texto: 'Solo mencionarlo si alguien pregunta explícitamente.', correcta: false }
+    ],
+    explicacion: 'El principio 5 (Transparencia sobre el uso de IA) recomienda declarar el uso de IA en una nota metodológica. La transparencia protege al autor y al lector.'
+  },
+  {
+    pregunta: 'Tu análisis se basó en 24 observaciones. Al presentar resultados, deberías:',
+    opciones: [
+      { texto: 'Omitir el tamaño de muestra para no debilitar la presentación.', correcta: false },
+      { texto: 'Reportar explícitamente la limitación del tamaño de muestra y discutir sus implicaciones.', correcta: true },
+      { texto: 'Aplicar corrección estadística para compensar el tamaño pequeño y no mencionarlo.', correcta: false }
+    ],
+    explicacion: 'El principio 4 (Reconocimiento de limitaciones) establece que una limitación reconocida fortalece el reporte; una limitación oculta lo invalida.'
+  }
+];
+
+function renderQuizEtica() {
+  const cont = document.getElementById('quizEtica-contenedor');
+  if (!cont) return;
+  cont.innerHTML = '';
+  quizEtica.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    let opcsHTML = '<div class="quiz-options">';
+    q.opciones.forEach(o => {
+      opcsHTML += `<button class="quiz-opt" data-correct="${o.correcta}" type="button">${o.texto}</button>`;
+    });
+    opcsHTML += '</div>';
+    div.innerHTML = `<p class="quiz-q">${i + 1}. ${q.pregunta}</p>${opcsHTML}<div class="quiz-fb"></div>`;
+    cont.appendChild(div);
+    div.querySelectorAll('.quiz-opt').forEach(b => {
+      b.addEventListener('click', () => {
+        const acierto = b.dataset.correct === 'true';
+        const fb = div.querySelector('.quiz-fb');
+        fb.classList.add('show', acierto ? 'right' : 'wrong');
+        div.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.correct === 'true') btn.classList.add('right');
+          else if (btn === b) btn.classList.add('wrong');
+        });
+        fb.textContent = (acierto ? '✓ Correcto. ' : '✗ ') + q.explicacion;
+      });
+    });
+  });
+}
+renderQuizEtica();
+</script>
+
+</body>
+</html>
